@@ -63,6 +63,20 @@ jobs:
       - name: Apply iOS changes
         run: python3 tools/prepare.py --mas "$MAS_PROJECT" --renpy renpy
 
+      - name: Fetch pinned MASBrasil PT-BR translation
+        run: |
+          git init -q ptbr
+          git -C ptbr fetch -q --depth 1 \
+            https://github.com/MASBrasil/MonikaAfterStory-PTBR.git \
+            62a868c18df3fffb55b1939add5abc00f8352103
+          git -C ptbr checkout -q FETCH_HEAD
+
+      - name: Safely merge PT-BR scripts
+        run: |
+          python3 tools/merge_ptbr.py \
+            --translation "ptbr/Tradução/game" \
+            --mas-project "$MAS_PROJECT"
+
       - name: Compile scripts
         run: renpy/renpy.sh "$MAS_PROJECT" compile
 
@@ -230,6 +244,20 @@ jobs:
 
       - name: Apply iOS changes
         run: python3 tools/prepare.py --mas "$MAS_PROJECT" --renpy renpy
+
+      - name: Fetch pinned MASBrasil PT-BR translation
+        run: |
+          git init -q ptbr
+          git -C ptbr fetch -q --depth 1 \
+            https://github.com/MASBrasil/MonikaAfterStory-PTBR.git \
+            62a868c18df3fffb55b1939add5abc00f8352103
+          git -C ptbr checkout -q FETCH_HEAD
+
+      - name: Safely merge PT-BR scripts
+        run: |
+          python3 tools/merge_ptbr.py \
+            --translation "ptbr/Tradução/game" \
+            --mas-project "$MAS_PROJECT"
 
       - name: App icon
         run: |
